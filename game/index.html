@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordfall — trace words, watch them tumble</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">WORDFALL</div>
+    <div class="hud-item"><span class="hud-label">TIME</span><span id="time">2:00</span></div>
+    <div class="hud-item"><span class="hud-label">SCORE</span><span id="score">0</span></div>
+    <div class="hud-item"><span class="hud-label">TARGET</span><span id="target">400</span></div>
+    <div class="hud-item combo"><span class="hud-label">COMBO</span><span id="combo">—</span></div>
+  </header>
+
+  <main id="table">
+    <section id="board-wrap">
+      <div id="board" role="grid" aria-label="Letter grid: trace a word through touching tiles"></div>
+      <p id="message" role="status"></p>
+    </section>
+
+    <aside id="side">
+      <div id="current-word" aria-label="Word you are tracing">—</div>
+      <div id="actions">
+        <button id="submit-btn" type="button">SPELL IT! ⏎</button>
+        <button id="clear-btn" type="button">Clear</button>
+        <button id="hint-btn" type="button">Hint</button>
+      </div>
+      <div id="found-wrap">
+        <h2>WORDS FOUND <span id="found-count">0</span></h2>
+        <ol id="found"></ol>
+      </div>
+      <div id="controls-note">
+        <b>Controls</b> — Click or drag tiles to trace a word · Arrows move,
+        Space picks a tile, Backspace undoes · Enter spells the word ·
+        P pauses · M mutes · R restarts
+      </div>
+    </aside>
+  </main>
+
+  <section id="title-screen" class="overlay">
+    <h1>WORDFALL</h1>
+    <p class="tagline">Trace words. Watch them tumble. Beat the clock.</p>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ul>
+        <li><b>Trace a word</b> — click or drag through touching tiles (up, down,
+          sideways or diagonal), 3 letters or more, then press <b>SPELL IT!</b></li>
+        <li><b>The twist: the board is alive.</b> A word you spell vanishes, the
+          letters above <b>tumble down</b> and fresh letters rain in — every
+          word reshapes the board.</li>
+        <li><b>Combo:</b> spell another word within 10 seconds to multiply your
+          points, up to ×3.</li>
+        <li><b>SHAKE:</b> every 4th word scrambles a whole row — new letters,
+          new words, new trouble.</li>
+        <li><b>Win:</b> reach <b>400 points in 2 minutes</b>. Longer words and
+          rare letters (J K Q X Z) score more.</li>
+      </ul>
+      <p class="keys">Mouse or keyboard · Arrows + Space to trace · Enter to spell ·
+        P pause · M mute</p>
+    </div>
+    <button id="start-btn" type="button">START — 2:00 ON THE CLOCK</button>
+    <p id="best-line">Best score: <span id="best">0</span></p>
+  </section>
+
+  <section id="pause-screen" class="overlay" hidden>
+    <h1>PAUSED</h1>
+    <p class="tagline">The letters are waiting.</p>
+    <button id="resume-btn" type="button">RESUME (P)</button>
+  </section>
+
+  <section id="over-screen" class="overlay" hidden>
+    <h1 id="over-title">TIME!</h1>
+    <p class="tagline" id="over-message"></p>
+    <div class="results">
+      <div class="result"><span class="result-label">SCORE</span><span id="final-score">0</span></div>
+      <div class="result"><span class="result-label">TARGET</span><span id="final-target">400</span></div>
+      <div class="result"><span class="result-label">WORDS</span><span id="final-words">0</span></div>
+      <div class="result"><span class="result-label">BEST WORD</span><span id="final-best-word">—</span></div>
+      <div class="result"><span class="result-label">ACCURACY</span><span id="final-accuracy">—</span></div>
+    </div>
+    <button id="again-btn" type="button">PLAY AGAIN (R)</button>
+    <p id="best-line-over">Best score: <span id="best-over">0</span></p>
+  </section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
